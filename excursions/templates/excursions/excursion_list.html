@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excursions - Uniq Traveling</title>
+</head>
+<body>
+    <h1>Nos Excursions</h1>
+    
+    {% if excursions %}
+        <ul>
+        {% for excursion in excursions %}
+            <li>
+                <h2>{{ excursion.nom }}</h2>
+                <p>Destination: {{ excursion.destination.nom }}</p>
+                <p>{{ excursion.description }}</p>
+                <p>Prix: {{ excursion.prix }}€</p>
+                <p>Durée: {{ excursion.duree }} heures</p>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>Aucune excursion disponible pour le moment.</p>
+    {% endif %}
+</body>
+</html>

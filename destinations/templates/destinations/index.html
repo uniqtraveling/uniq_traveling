@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations - Uniq Traveling</title>
+</head>
+<body>
+    <h1>Nos Destinations</h1>
+    
+    {% if destinations %}
+        <ul>
+        {% for destination in destinations %}
+            <li>
+                <h2>{{ destination.nom }}</h2>
+                <p>{{ destination.description }}</p>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>Aucune destination disponible pour le moment.</p>
+    {% endif %}
+</body>
+</html>
